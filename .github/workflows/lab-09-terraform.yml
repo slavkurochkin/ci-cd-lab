@@ -106,7 +106,7 @@ jobs:
           tflint_version: ${{ env.TFLINT_VERSION }}
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 
       - name: Install conftest
         run: .github/scripts/install-conftest.sh
@@ -193,7 +193,7 @@ jobs:
         run: .github/scripts/install-conftest.sh
 
       - name: Assume the read-only plan role
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_TF_PLAN_ROLE_ARN }}
           aws-region: us-east-1
@@ -351,7 +351,7 @@ jobs:
 
       - name: Assume the read-only plan role
         if: steps.changes.outputs.changed == 'true'
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_TF_PLAN_ROLE_ARN }}
           aws-region: us-east-1
@@ -473,7 +473,7 @@ jobs:
           terraform_wrapper: false
 
       - name: Assume the nonprod apply role
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_TF_APPLY_NONPROD_ROLE_ARN }}
           aws-region: us-east-1
@@ -530,7 +530,7 @@ jobs:
           terraform_wrapper: false
 
       - name: Assume the prod apply role
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_TF_APPLY_PROD_ROLE_ARN }}
           aws-region: us-east-1
